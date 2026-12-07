@@ -33,6 +33,9 @@ jobs:
           rustup target add wasm32-unknown-unknown
           rustup component add llvm-tools-preview
 
+      # nsh check builds the native crate, whose Linux recorder path needs ALSA headers.
+      - run: sudo apt-get update && sudo apt-get install -y libasound2-dev pkg-config
+
       - run: npm ci
       - run: npm run check
       - run: npm run test:host
