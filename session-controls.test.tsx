@@ -2,7 +2,7 @@
 // question card and locked composer, queued-row actions, and the worktree icon + details modal.
 import { describe, expect, test } from "nsh/test";
 import { open } from "./open-bundle";
-import scenario from "../interface/scenarios/session-controls.json";
+import scenario from "./vendor/nexus-interface/scenarios/session-controls.json";
 import { Model } from "./src/core/reduce";
 
 const connected = `event: server.connected\ndata: {"generation":"log_t","head":0,"head_cursor":"log_t:0","floor":0}\n\n`;
@@ -282,7 +282,7 @@ describe("questions (plan 30)", () => {
     expect(app.shows("id:submit-answers")).toBe(false);
     expect(app.shows("id:question-free-approach")).toBe(false);
     expect(app.shows("id:question-hints")).toBe(true);
-    await app.screenshot("../reports/session-controls-2026-11-11/nsh-question-lock-dark.png");
+    await app.screenshot("reports/session-controls-2026-11-11/nsh-question-lock-dark.png");
 
     // Options have the keys: typing moves into the line and keeps the character.
     await app.keyboard.press("z");
@@ -453,14 +453,14 @@ describe("queued row actions (plan 31)", () => {
     await app.waitFor("id:splash", { state: "gone" });
     await openSession(app, "ses_1");
     await app.wait(500);
-    await app.screenshot("../reports/session-controls-2026-11-11/nsh-queue-state.png");
+    await app.screenshot("reports/session-controls-2026-11-11/nsh-queue-state.png");
     await app.waitFor("id:pending-in_q1");
     expect(app.texts().some((t) => t.startsWith("Pending ·"))).toBe(false);
     await app.hover("id:pending-in_steer");
     expect(app.shows("id:pending-edit-in_steer")).toBe(false);
     expect(app.shows("id:pending-steer-in_q1")).toBe(false);
     await app.hover("id:pending-in_q2");
-    await app.screenshot("../reports/session-controls-2026-11-11/nsh-queue-actions-dark.png");
+    await app.screenshot("reports/session-controls-2026-11-11/nsh-queue-actions-dark.png");
     await app.hover("id:pending-in_q1");
     for (const id of scenario.queue_actions) expect(app.shows(`id:pending-${id}-in_q1`)).toBe(true);
     expect(app.enabled("id:pending-up-in_q1")).toBe(false);
@@ -493,7 +493,7 @@ describe("queued row actions (plan 31)", () => {
     await app.keyboard.press("up");
     await app.waitUntil(() => app.texts().some((t) => t.includes("Third queued message held") && t.includes("n send next")));
     expect(app.enabled("id:pending-send-next")).toBe(true);
-    await app.screenshot("../reports/session-controls-2026-11-11/nsh-queue-held-selected-dark.png");
+    await app.screenshot("reports/session-controls-2026-11-11/nsh-queue-held-selected-dark.png");
     await app.keyboard.press("n");
     await app.waitUntil(() => app.requests().some((r) => r.method === "POST" && r.url.endsWith("/input/next")));
     await app.press("id:pending-send-next");
@@ -538,7 +538,7 @@ describe("worktree indicator (plan 32)", () => {
     expect(app.shows("label:Worktree session, open details")).toBe(true);
     // The strip's shared tooltip is the Button hint; headless web does not raise hint overlays.
     await app.hover("id:location-worktree");
-    await app.screenshot("../reports/session-controls-2026-11-11/nsh-worktree-tooltip-dark.png");
+    await app.screenshot("reports/session-controls-2026-11-11/nsh-worktree-tooltip-dark.png");
     await app.press("id:location-worktree");
     await app.waitFor("id:worktree-info-dialog");
     expect(app.texts().includes(scenario.worktree_info.title)).toBe(true);
@@ -548,7 +548,7 @@ describe("worktree indicator (plan 32)", () => {
     expect(app.texts().some((t) => plain(t) === scenario.worktree_info.branch)).toBe(true);
     expect(app.texts().some((t) => plain(t) === scenario.worktree_info.main_path)).toBe(true);
     expect(app.shows("text:Manage worktrees")).toBe(false);
-    await app.screenshot("../reports/session-controls-2026-11-11/nsh-worktree-modal-dark.png");
+    await app.screenshot("reports/session-controls-2026-11-11/nsh-worktree-modal-dark.png");
 
     await app.press("id:worktree-path-copy");
     await app.waitFor("text:Copied");
@@ -662,6 +662,6 @@ describe("session control failure and edge cases", () => {
     await app.wait(200);
     expect(app.shows("id:worktree-info-dialog")).toBe(true);
     expect(app.texts().some((t) => t.includes("final-tail"))).toBe(true);
-    await app.screenshot("../reports/session-controls-2026-11-11/nsh-worktree-long-path-dark.png");
+    await app.screenshot("reports/session-controls-2026-11-11/nsh-worktree-long-path-dark.png");
   });
 });

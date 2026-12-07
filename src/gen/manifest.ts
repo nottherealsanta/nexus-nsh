@@ -17,6 +17,7 @@ export const manifest = {
    "session.idle",
    "session.busy",
    "session.interrupted",
+   "dictation.recording",
    "session.archived",
    "session.child",
    "session.in_worktree",
@@ -246,6 +247,14 @@ export const manifest = {
     ],
     "action": "alert.dismiss",
     "note": "Toast or banner with focus dismisses (it stays in the notifications drawer)."
+   },
+   {
+    "id": "dictation",
+    "when": [
+     "dictation.recording"
+    ],
+    "action": "voice.dictate",
+    "note": "Stop dictation and insert the final transcript into the draft without sending or interrupting. Overlays take Esc first."
    },
    {
     "id": "interrupt",
@@ -766,13 +775,44 @@ export const manifest = {
       "note": "Whether the browser tools can run here, and which browser they will use. They need uvx and Nexus Chromium (or a Chrome, Chromium or Edge installed on Core's machine)."
      },
      {
-      "id": "browser.always_allow_chrome",
-      "label": "Always allow your Chrome",
+      "id": "browser.always_allow_user",
+      "label": "Always allow your browser",
       "kind": "toggle",
       "scope": "core",
       "clients": "both",
       "default": false,
-      "note": "On: agents may use your real Chrome, with your sign-ins, without asking each session. Off (default): they must ask, with a reason, before using it. Applies on the next browser call."
+      "note": "On: agents may use your selected browser without asking each session. Off: they must ask, with a reason."
+     },
+     {
+      "id": "browser.user_browser",
+      "label": "Your browser",
+      "kind": "choice",
+      "scope": "core",
+      "clients": "both",
+      "options": [
+       "Google Chrome",
+       "Custom"
+      ],
+      "default": "Google Chrome",
+      "note": "Choose a detected browser, or Custom to enter an executable and user-data directory."
+     },
+     {
+      "id": "browser.user_browser_path",
+      "label": "Custom browser executable",
+      "kind": "text",
+      "scope": "core",
+      "clients": "both",
+      "default": "",
+      "note": "Absolute path to the Chromium-based executable."
+     },
+     {
+      "id": "browser.user_browser_profile",
+      "label": "Custom browser user-data directory",
+      "kind": "text",
+      "scope": "core",
+      "clients": "both",
+      "default": "",
+      "note": "The running browser's user-data directory, containing DevToolsActivePort."
      },
      {
       "id": "browser.show_window",
@@ -1839,6 +1879,30 @@ export const manifest = {
    "note": "Ctrl+] hands the keys from the terminal screen back to the group strip (plan 45: there is no resource list or dock)."
   },
   {
+   "id": "terminal.find",
+   "title": "Find in terminal",
+   "category": "navigation",
+   "keys": {
+    "tui": "ctrl+shift+f",
+    "nsh": "ctrl+shift+f"
+   },
+   "key_aliases": {
+    "nsh": [
+     "cmd+f"
+    ]
+   },
+   "key_context": "terminal",
+   "when": [
+    "terminal.selected"
+   ],
+   "unavailable_reason": "Select a terminal first.",
+   "placement": [
+    "panel",
+    "palette"
+   ],
+   "note": "Opens the terminal find bar with a short single-line selection as its query. Enter/next goes to the next older match, Shift+Enter/previous to the newer one; Esc closes it. Ctrl+Shift+F leaves Ctrl+F to vim, less and shells, and matches the TUI's find line; Rune also accepts Cmd+F."
+  },
+  {
    "id": "layout.split_right",
    "title": "Split right",
    "category": "navigation",
@@ -2859,7 +2923,7 @@ export const manifest = {
    "placement": [
     "palette"
    ],
-   "note": "Pastes the local clipboard into the composer: an image if there is one (it wins when the clipboard holds both), otherwise text, which follows the normal paste path (long text collapses into a paste preview). An empty clipboard shows a toast. Over SSH the TUI cannot read the clipboard and says to use the terminal's paste shortcut. The platform paste key (Cmd+V on macOS, Ctrl+V elsewhere in NSH web) works as before."
+   "note": "Pastes the local clipboard into the composer: an image if there is one (it wins when the clipboard holds both), otherwise text, which follows the normal paste path (long text collapses into a paste preview). An empty clipboard shows a toast. Over SSH the TUI cannot read the clipboard and says to use the terminal's paste shortcut. The platform paste key (Cmd+V on macOS, Ctrl+V elsewhere) works as before; Rune web also reads the clipboard for Ctrl+V in a text field on macOS, where it fires no browser paste event, while Cmd+V stays native."
   },
   {
    "id": "composer.undo",

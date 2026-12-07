@@ -9,12 +9,13 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { interfaceDir } from "./interface-dir.mjs";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const out = process.argv[2] ?? "dist-pwa";
 const appDir = path.join(root, out, "Nexus");
 const iconsDir = path.join(appDir, "icons");
-const brand = path.join(root, "..", "interface", "brand");
+const brand = path.join(interfaceDir(), "brand");
 const theme = JSON.parse(fs.readFileSync(path.join(root, "gen", "theme.json"), "utf8")).cssVars;
 const dark = theme.dark.background;
 const light = theme.light.background;

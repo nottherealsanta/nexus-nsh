@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
 const arg = (key) => { const i = process.argv.indexOf(`--${key}`); return i < 0 ? undefined : process.argv[i + 1]; };
-const focusScenario = JSON.parse(fs.readFileSync(new URL("../../interface/scenarios/settings-focus.json", import.meta.url), "utf8"));
+const focusScenario = JSON.parse(fs.readFileSync(new URL("../vendor/nexus-interface/scenarios/settings-focus.json", import.meta.url), "utf8"));
 const url = arg('url');
 assert.ok(url, 'Pass --url for a disposable visual host');
 const out = arg('out');

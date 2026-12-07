@@ -7,7 +7,7 @@ import { Model, VIEW_CACHE, scratchOf, upsertTurn } from "./src/core/reduce";
 import { groupRequests, latestUsage, ledgerTotals, sumUsage } from "./src/core/turns";
 import { buildRows, capToolDetail, capToolOutput, detailOf, errorText, fmtDuration, patchArg } from "./src/ui/timeline";
 import { model } from "./src/store";
-import modelMemory from "../interface/scenarios/model-memory.json";
+import modelMemory from "./vendor/nexus-interface/scenarios/model-memory.json";
 import { diffItems, splitRows } from "./src/ui/diff";
 import { defaultSkillSelection, draftInventoryRows, emptyGlobalToastState, globalEventToast, selectedSkillCounts, sessionInventoryRows, setDisabledTool, shouldInstallRequestedDirectly, toggleDisabledTool } from "./src/skills-mcp";
 

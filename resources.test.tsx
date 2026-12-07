@@ -1,6 +1,6 @@
 import { describe, expect, test } from "nsh/test";
 import { open } from "./open-bundle";
-import terminalDock from "../interface/scenarios/terminal-dock.json";
+import terminalDock from "./vendor/nexus-interface/scenarios/terminal-dock.json";
 
 const session = {
   id: "ses_1", project_id: "prj_1", directory: "/work/demo", title: "Resources", model: "", permission: "ask",

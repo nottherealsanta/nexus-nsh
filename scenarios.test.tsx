@@ -1,18 +1,18 @@
-// Shared scenarios: `interface/scenarios/*.json`, which the TUI's `tests/scenarios.rs` also loads.
+// Shared scenarios: `vendor/nexus-interface/scenarios/*.json`, which the TUI's `tests/scenarios.rs` also loads.
 import { describe, expect, test } from "nsh/test";
 import { open } from "./open-bundle";
-import activityGroup from "../interface/scenarios/activity-group.json";
-import collapsedPaste from "../interface/scenarios/collapsed-paste.json";
-import editLineRanges from "../interface/scenarios/edit-line-ranges.json";
-import mermaid from "../interface/scenarios/mermaid.json";
-import subagentDoneScenario from "../interface/scenarios/subagent-done.json";
-import zmxDenial from "../interface/scenarios/zmx-denial.json";
-import zmxAcpDenial from "../interface/scenarios/zmx-acp-denial.json";
-import zmxInterrupt from "../interface/scenarios/zmx-interrupt.json";
-import zmxNeedsAttention from "../interface/scenarios/zmx-needs-attention.json";
-import zmxParallel from "../interface/scenarios/zmx-parallel-tools.json";
-import zmxRecovered from "../interface/scenarios/zmx-recovered.json";
-import zmxParentCard from "../interface/scenarios/zmx-parent-card.json";
+import activityGroup from "./vendor/nexus-interface/scenarios/activity-group.json";
+import collapsedPaste from "./vendor/nexus-interface/scenarios/collapsed-paste.json";
+import editLineRanges from "./vendor/nexus-interface/scenarios/edit-line-ranges.json";
+import mermaid from "./vendor/nexus-interface/scenarios/mermaid.json";
+import subagentDoneScenario from "./vendor/nexus-interface/scenarios/subagent-done.json";
+import zmxDenial from "./vendor/nexus-interface/scenarios/zmx-denial.json";
+import zmxAcpDenial from "./vendor/nexus-interface/scenarios/zmx-acp-denial.json";
+import zmxInterrupt from "./vendor/nexus-interface/scenarios/zmx-interrupt.json";
+import zmxNeedsAttention from "./vendor/nexus-interface/scenarios/zmx-needs-attention.json";
+import zmxParallel from "./vendor/nexus-interface/scenarios/zmx-parallel-tools.json";
+import zmxRecovered from "./vendor/nexus-interface/scenarios/zmx-recovered.json";
+import zmxParentCard from "./vendor/nexus-interface/scenarios/zmx-parent-card.json";
 import { subagentDone } from "./src/store";
 
 const session = {

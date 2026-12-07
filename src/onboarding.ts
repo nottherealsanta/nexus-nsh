@@ -1,4 +1,4 @@
-// First-run onboarding (plans/52). The steps, agent rows and wording are in interface/manifest.toml ([onboarding]); the
+// First-run onboarding (plans/52). The steps, agent rows and wording are in nexus-interface/manifest.toml ([onboarding]); the
 // TUI draws the same tour (nexus-tui/src/onboarding.rs). This file is the state and the rules, with no UI in it.
 import { signal } from "nsh";
 import { manifest } from "./gen/manifest";

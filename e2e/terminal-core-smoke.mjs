@@ -2,7 +2,7 @@
 import { chromium, devices } from "playwright";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-const scenario = JSON.parse(await readFile(new URL("../../interface/scenarios/terminal-dock.json", import.meta.url), "utf8"));
+const scenario = JSON.parse(await readFile(new URL("../vendor/nexus-interface/scenarios/terminal-dock.json", import.meta.url), "utf8"));
 const url = process.env.NEXUS_NSH_URL;
 if (!url) throw new Error("Set NEXUS_NSH_URL to an isolated NSH host");
 const browser = await chromium.launch({headless:true, ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE ? {executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE} : {})});

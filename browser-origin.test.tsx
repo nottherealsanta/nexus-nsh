@@ -72,7 +72,7 @@ describe("plan 62.5 via Browser", () => {
     const app = await openDesktop();
     await app.waitFor("id:msg-user");
     expect(app.texts().join("\n")).toContain("via Browser");
-    await app.screenshot("../reports/62.4/clients/nsh-desktop-via-browser.png");
+    await app.screenshot("reports/62.4/clients/nsh-desktop-via-browser.png");
   });
 
   test("labelled parts stay inline and reveal their exact text", async () => {
@@ -85,13 +85,13 @@ describe("plan 62.5 via Browser", () => {
     const app = await openDesktop({ "GET */api/session/ses_1/message*": { body: [comment] } });
     await app.waitFor("id:user-chip-1-1");
     expect(app.texts().join("\n")).not.toContain("selector: p#mwWg");
-    await app.screenshot("../reports/62.4/clients/nsh-inline-collapsed.png");
+    await app.screenshot("reports/62.4/clients/nsh-inline-collapsed.png");
     await app.press("id:user-chip-1-1");
     await app.waitFor("id:context-detail-text");
     expect(app.texts().join("\n")).toContain("element: p#mwWg");
     expect(app.texts().join("\n")).not.toContain("Pasted text");
     expect(app.texts().join("\n")).toContain("selector: p#mwWg\nouterHTML: <p>Hello</p>");
-    await app.screenshot("../reports/62.4/clients/nsh-inline-expanded.png");
+    await app.screenshot("reports/62.4/clients/nsh-inline-expanded.png");
     await app.keyboard.press("Escape");
     await app.waitFor("id:context-detail", { state: "gone" });
   });
@@ -116,7 +116,7 @@ describe("plan 62.5 via Browser", () => {
     });
     await app.waitFor("id:pending-inputs");
     await app.waitFor("text:via Browser · Browser comment on https://example.test");
-    await app.screenshot("../reports/62.4/clients/nsh-queued-via-browser.png");
+    await app.screenshot("reports/62.4/clients/nsh-queued-via-browser.png");
   });
 });
 
@@ -129,7 +129,7 @@ describe("plan 62.4 browser chip actions", () => {
     });
     await app.waitFor("id:browser-chip-show");
     await waitTabs(app);
-    await app.screenshot("../reports/62.4/clients/nsh-chip-minimized.png");
+    await app.screenshot("reports/62.4/clients/nsh-chip-minimized.png");
     expect(app.enabled("id:browser-chip-show")).toBe(true);
     expect(app.shows("id:browser-chip-hide")).toBe(false);
     await app.press("id:browser-chip-show");
@@ -141,7 +141,7 @@ describe("plan 62.4 browser chip actions", () => {
       "POST */api/browser/hide": { status: 204, body: null },
     });
     await normal.waitFor("id:browser-chip-hide");
-    await normal.screenshot("../reports/62.4/clients/nsh-chip-normal.png");
+    await normal.screenshot("reports/62.4/clients/nsh-chip-normal.png");
     await normal.press("id:browser-chip-hide");
     await normal.waitUntil(() => posts(normal, "/api/browser/hide").length === 1);
   });
@@ -159,7 +159,7 @@ describe("plan 62.4 browser chip actions", () => {
     await headless.waitFor("id:browser-chip-show");
     await headless.waitUntil(() => !headless.enabled("id:browser-chip-show"));
     expect(headless.shows("id:browser-chip-hide")).toBe(false);
-    await headless.screenshot("../reports/62.4/clients/nsh-chip-headless.png");
+    await headless.screenshot("reports/62.4/clients/nsh-chip-headless.png");
   });
 
   test("stopped disables Show and a 409 from Core is shown briefly", async () => {
@@ -185,7 +185,7 @@ describe("plan 62.4 browser chip actions", () => {
     await waitTabs(app);
     expect(app.shows("text:Your Chrome")).toBe(true);
     expect(app.shows("id:browser-chip-show")).toBe(false);
-    await app.screenshot("../reports/62.4/clients/nsh-chip-chrome.png");
+    await app.screenshot("reports/62.4/clients/nsh-chip-chrome.png");
     await app.press("id:browser-chip-front");
     await app.waitUntil(() => posts(app, "/api/browser/tabs/tab_c/front").length === 1);
   });

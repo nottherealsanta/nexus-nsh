@@ -53,7 +53,7 @@ export function webEnvironment(env = process.env, run = execFileSync, executable
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   try {
     if (process.argv[2] === 'test') {
-      const reports = join(dirname(fileURLToPath(import.meta.url)), '../../reports');
+      const reports = join(dirname(fileURLToPath(import.meta.url)), '../reports');
       for (const dir of ['62.6/clients', '62.4/clients', 'section14/inspector', 'session-controls-2026-11-11', 'terminal-evidence']) {
         mkdirSync(join(reports, dir), { recursive: true });
       }

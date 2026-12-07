@@ -1,4 +1,4 @@
-import fileWatchScenario from "../interface/scenarios/file-watch.json";
+import fileWatchScenario from "./vendor/nexus-interface/scenarios/file-watch.json";
 // PLAN K10: the built-in editor over a project file.
 import { describe, expect, test } from "nsh/test";
 import { open } from "./open-bundle";
@@ -508,7 +508,7 @@ describe("Git sidebar", () => {
   });
 });
 
-import editorScenario from "../interface/scenarios/file-editor.json";
+import editorScenario from "./vendor/nexus-interface/scenarios/file-editor.json";
 describe("one editor mode and replacement", () => {
   test("case-sensitive search, replace all and undo keep one editable draft", async () => {
     const app = await open("./App.tsx", { network: {

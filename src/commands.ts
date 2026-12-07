@@ -2,7 +2,7 @@ import { reloadWindow, flushQueuedContinues, pendingTurns, setPending, setPendin
 import { PHONE_UNAVAILABLE, desktopOnly } from "./mobile";
 import { btw, closeBtw, startBtw } from "./btw";
 import { usageSnapshot, type UsageProvider } from "./store";
-// Command registry built from interface/manifest.toml (generated to src/gen/manifest.ts).
+// Command registry built from nexus-interface/manifest.toml (generated to src/gen/manifest.ts).
 // Ids, titles, keys, `when` rules, reasons and placements come from the manifest; this file
 // only evaluates terms and binds handlers for the actions whose Core API exists.
 import { Clipboard, computed, effect, keymap, openUrl, platform } from "nsh";
@@ -1348,7 +1348,7 @@ export function shortcutText(): string {
 const GLOBAL_CONTEXTS = new Set(["global"]);
 /** Bare keys (enter, space, [, ], @, /, i) belong to the focused control or text field, never a global binding. */
 const hasModifier = (k: string) => /(^|\+)(cmd|ctrl|alt)(\+|$)/.test(k) || /^f\d+$/.test(k);
-/** Esc is not a per-command lookup: the manifest's ordered rules decide (interface/README.md "Esc precedence"). */
+/** Esc is not a per-command lookup: the manifest's ordered rules decide (nexus-interface/README.md "Esc precedence"). */
 export function escape() {
   if (btw()) { closeBtw(); return "btw"; }
   if (terminalFocused()) return null;

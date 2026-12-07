@@ -63,7 +63,7 @@ describe("plan 62.6 hand-back card", () => {
     });
     await app.waitFor("id:waiting-card");
     await app.waitFor("text:Hand the browser back?");
-    await app.screenshot("../reports/62.6/clients/nsh-handback-card.png");
+    await app.screenshot("reports/62.6/clients/nsh-handback-card.png");
     const all = app.texts().join("\n");
     expect(all).toContain("Hand back");
     expect(all).toContain("Keep control");
@@ -96,7 +96,7 @@ describe("plan 62.6 browser chip control", () => {
     expect(JSON.parse(posts(app, "/api/browser/tabs/tab_1/control")[0].body as string)).toEqual({ action: "take" });
     await app.waitFor("id:browser-chip-control");
     await app.waitFor("text:You have control");
-    await app.screenshot("../reports/62.6/clients/nsh-chip-you-have-control.png");
+    await app.screenshot("reports/62.6/clients/nsh-chip-you-have-control.png");
     expect(app.shows("id:browser-chip-take")).toBe(false);
     await app.press("id:browser-chip-handback");
     await app.waitUntil(() => posts(app, "/api/browser/tabs/tab_1/control").length === 2);

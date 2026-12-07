@@ -1,7 +1,7 @@
-// The shared sidebar-order scenario (`interface/scenarios/session-sidebar-order.json`), also run by
+// The shared sidebar-order scenario (`vendor/nexus-interface/scenarios/session-sidebar-order.json`), also run by
 // the TUI: user messages move a row, agent replies and metadata do not, and creation is the fallback.
 import { describe, expect, test } from "nsh/test";
-import scenario from "../interface/scenarios/session-sidebar-order.json";
+import scenario from "./vendor/nexus-interface/scenarios/session-sidebar-order.json";
 import { Model } from "./src/core/reduce";
 
 const project = { id: "prj_sidebar", path: "/work/sidebar", name: "Sidebar", created: 1, updated: 1, revision: 1 };

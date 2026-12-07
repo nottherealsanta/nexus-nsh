@@ -1,6 +1,6 @@
 import { describe, expect, test } from "nsh/test";
 import { open } from "./open-bundle";
-import imageBackspace from "../interface/scenarios/image-backspace.json";
+import imageBackspace from "./vendor/nexus-interface/scenarios/image-backspace.json";
 
 const session = {
   id: "ses_1", project_id: "prj_1", directory: "/work/demo", title: "Task", model: "", permission: "ask",

@@ -2,7 +2,7 @@
 import { Text, View, mount, signal } from "nsh";
 import { Button } from "nsh/base";
 import { ContextDetailModal, ContextSections, inventorySections, previewSections, worktreeStatus } from "./src/ui/newsession";
-import toolsScenario from "../interface/scenarios/tools-modal.json";
+import toolsScenario from "./vendor/nexus-interface/scenarios/tools-modal.json";
 import type { InventoryRow } from "./src/skills-mcp";
 import { toggleDraftWorktree } from "./src/commands";
 import { contextDetail, currentProject, draftContext, draftContextKey, draftContextPlanKey, model, sessionDraft } from "./src/store";

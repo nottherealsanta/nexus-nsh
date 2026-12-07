@@ -3,7 +3,7 @@ import { TerminalPane } from "./src/ui/terminal";
 import { terminalItems, terminalSelected } from "./src/terminal-panel";
 import { confirmDialog } from "./src/store";
 import { Confirm } from "./src/ui/overlays";
-import scenario from "../interface/scenarios/terminal-dock.json";
+import scenario from "./vendor/nexus-interface/scenarios/terminal-dock.json";
 import type { TerminalResource } from "./src/core/terminal";
 
 // One terminal tab's pane on its own: the toolbar, the read-only banner and the running-close prompt.

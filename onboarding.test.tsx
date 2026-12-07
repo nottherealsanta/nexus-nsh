@@ -1,6 +1,6 @@
 // First-run onboarding (plans/52): opens once per Core home, walks the manifest's steps and writes the choices to config.
 import { describe, expect, open, test } from "nsh/test";
-import webSearch from "../interface/scenarios/web-search.json";
+import webSearch from "./vendor/nexus-interface/scenarios/web-search.json";
 
 const project = { id: "prj_1", path: "/work/demo", name: "demo", created: 1, updated: 2, revision: 1 };
 const connected = 'event: server.connected\ndata: {"generation":"log_t","head":0,"head_cursor":"log_t:0","floor":0}\n\n';

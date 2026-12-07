@@ -2,7 +2,7 @@
 // Run without `--target` so the app runs in the phone idiom (390x844, platform "ios").
 import { describe, expect, test } from "nsh/test";
 import { open } from "./open-bundle";
-import scenario from "../interface/scenarios/session-controls.json";
+import scenario from "./vendor/nexus-interface/scenarios/session-controls.json";
 
 const connected = `event: server.connected\ndata: {"generation":"log_t","head":0,"head_cursor":"log_t:0","floor":0}\n\n`;
 const session = {

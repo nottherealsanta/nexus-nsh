@@ -1,6 +1,6 @@
 import { describe, expect, test } from "nsh/test";
 import { appendPlain, appendTranscript, downmixChannels, encodeWav, hasMicrophoneCapture, keepDictationPreview, pcmSamples, previewDue, resampleMono, transitionDictation } from "./src/dictation-logic";
-import scenario from "../interface/scenarios/voice-transcript.json";
+import scenario from "./vendor/nexus-interface/scenarios/voice-transcript.json";
 
 describe("dictation audio and state logic", () => {
   test("decodes native PCM16 little-endian, including sliced buffers", () => {

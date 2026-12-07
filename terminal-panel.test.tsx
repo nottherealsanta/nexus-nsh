@@ -1,5 +1,5 @@
 import { describe, expect, open, test } from "nsh/test";
-import scenario from "../interface/scenarios/terminal-dock.json";
+import scenario from "./vendor/nexus-interface/scenarios/terminal-dock.json";
 
 // A terminal is a tab (plan 45): its pane has the toolbar, banners and the screen; there is no dock.
 describe("terminal tab pane", () => {
@@ -16,7 +16,7 @@ describe("terminal tab pane", () => {
       expect(app.shows(`id:terminal-icon-${action.icon}`)).toBe(true);
     }
     expect(text).toContain("Read-only");
-    await app.screenshot("../reports/terminal-evidence/nsh-dock.png");
+    await app.screenshot("reports/terminal-evidence/nsh-dock.png");
     await app.press("id:terminal-rename");
     expect(app.texts().join("\n")).toContain("[Rename]");
     await app.press("[Cancel]");

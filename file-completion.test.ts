@@ -1,5 +1,5 @@
 import { describe, expect, test } from "nsh/test";
-import scenario from "../interface/scenarios/file-completion.json";
+import scenario from "./vendor/nexus-interface/scenarios/file-completion.json";
 import { fileCandidates, fileMenu } from "./src/file-completion";
 
 describe("file completion", () => {

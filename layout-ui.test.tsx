@@ -1,7 +1,7 @@
 // Plan 45: tabs and splits in the NSH desktop/web client (docs/layout.md).
 import { describe, expect, test } from "nsh/test";
 import { open } from "./open-bundle";
-import childWorking from "../interface/scenarios/child-working-status.json";
+import childWorking from "./vendor/nexus-interface/scenarios/child-working-status.json";
 import { Model } from "./src/core/reduce";
 import { middleClose } from "./src/layout-state";
 

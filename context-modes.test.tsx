@@ -1,6 +1,6 @@
 import { describe, expect, open, test } from "nsh/test";
 import { worktreeStatus } from "./src/ui/newsession";
-import toolsScenario from "../interface/scenarios/tools-modal.json";
+import toolsScenario from "./vendor/nexus-interface/scenarios/tools-modal.json";
 
 const network = { "GET */api/*": { body: {} } };
 const opts = { network, width: 1200, height: 900, platform: "web" as const };
