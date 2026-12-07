@@ -1,6 +1,6 @@
 import { describe, expect, test } from "nsh/test";
 import { open } from "./open-bundle";
-import usageScenario from "../interface/scenarios/provider-usage.json";
+import usageScenario from "./vendor/nexus-interface/scenarios/provider-usage.json";
 import { reserveLevel, reserveTone } from "./src/usage-format";
 
 const project = { id: "prj_1", path: "/work/demo", name: "demo", created: 1, updated: 2, revision: 1 };

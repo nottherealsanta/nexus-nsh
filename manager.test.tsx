@@ -6,13 +6,13 @@ import {
   moved, orbMode, parseCard, parseDevOrb, parseManagerSlash, printableOf, readingMs, rowCount, stateWord, syntheticLevel,
 } from "./src/manager";
 import type { Card } from "./src/manager";
-import cards from "../interface/scenarios/manager-cards.json";
-import day from "../interface/scenarios/manager-day.json";
-import liveFailure from "../interface/scenarios/manager-live-failure.json";
-import liveSilence from "../interface/scenarios/manager-live-silence.json";
-import bargeScenario from "../interface/scenarios/manager-barge-in.json";
-import dropdownScenario from "../interface/scenarios/manager-dropdown.json";
-import previewScenario from "../interface/scenarios/manager-preview.json";
+import cards from "./vendor/nexus-interface/scenarios/manager-cards.json";
+import day from "./vendor/nexus-interface/scenarios/manager-day.json";
+import liveFailure from "./vendor/nexus-interface/scenarios/manager-live-failure.json";
+import liveSilence from "./vendor/nexus-interface/scenarios/manager-live-silence.json";
+import bargeScenario from "./vendor/nexus-interface/scenarios/manager-barge-in.json";
+import dropdownScenario from "./vendor/nexus-interface/scenarios/manager-dropdown.json";
+import previewScenario from "./vendor/nexus-interface/scenarios/manager-preview.json";
 import {
   voiceEnabled, toggleManagerAudio, orbOn, dropdownOpen, dropdownInteractive, toggleManagerDropdown, closeManagerDropdown, audioRequested, submitField, openManagerSession, debugSessionId, backStackSize, call, callFocused, callMinimised, cancelTurn, card, cardCollapsed, cardFocused, closeField, dismissCard, engaged, fieldText, focusCard,
   handleEvent, idleCost, inCall, listening, managerContext, managerEscapeRule, managerTerm, minimise, answerConsent, consent, notice,

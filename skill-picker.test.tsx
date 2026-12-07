@@ -1,5 +1,5 @@
 import { describe, expect, open, test } from "nsh/test";
-import scenario from "../interface/scenarios/skill-picker.json";
+import scenario from "./vendor/nexus-interface/scenarios/skill-picker.json";
 
 const network = {
   "GET */api/skill*": { body: { description: scenario.description, content: scenario.content, children: scenario.children } },

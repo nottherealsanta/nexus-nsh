@@ -1,5 +1,5 @@
 // First-run onboarding (plans/52): a full-window tour that connects a provider, sets models for agents and teaches
-// the basics. The TUI draws the same steps (nexus-tui/src/onboarding.rs); both read them from interface/manifest.toml.
+// the basics. The TUI draws the same steps (nexus-tui/src/onboarding.rs); both read them from nexus-interface/manifest.toml.
 import { Scroll, Text, View, effect, keymap } from "nsh";
 import { Btn, Icon, T, TS } from "./kit";
 import { ProviderDetailModal, loadSettingsData, openProviderDetail, providerStatus, settingsData } from "./settings";

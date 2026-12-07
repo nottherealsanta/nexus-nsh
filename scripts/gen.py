@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Generate NSH inputs from the shared interface files (no hand-copied values).
 
-  ../interface/theme.toml    -> gen/theme.json   (nsh.json "theme": cssVars, light + dark)
-                             -> src/gen/theme.ts (roles, status glyphs, structure glyphs)
-  ../interface/manifest.toml -> src/gen/manifest.ts (commands, settings, navigation, keymap)
-  theme-void.toml            -> merged over theme.toml first: NSH's palette overlay
+  $NEXUS_INTERFACE_DIR, ../interface (Nexus Prime) or vendor/nexus-interface:
+  theme.toml    -> gen/theme.json   (nsh.json "theme": cssVars, light + dark)
+                -> src/gen/theme.ts (roles, status glyphs, structure glyphs)
+  manifest.toml -> src/gen/manifest.ts (commands, settings, navigation, keymap)
+  theme-void.toml -> merged over theme.toml first: NSH's palette overlay
 
 Python 3.11+ and the npm-installed xterm assets. Run: npm run gen
 """
@@ -14,7 +15,23 @@ import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-IFACE = ROOT.parent / "interface"
+
+
+def interface_dir() -> Path:
+    """Prime's shared directory first, then the pinned submodule of the standalone repo."""
+    override = os.environ.get("NEXUS_INTERFACE_DIR")
+    if override:
+        return Path(override).expanduser().resolve()
+    prime = ROOT.parent / "interface"
+    if (prime / "theme.toml").is_file():
+        return prime
+    vendor = ROOT / "vendor" / "nexus-interface"
+    if (vendor / "theme.toml").is_file():
+        return vendor
+    raise SystemExit("no interface directory: set NEXUS_INTERFACE_DIR or check out vendor/nexus-interface")
+
+
+IFACE = interface_dir()
 
 
 def merge(base: dict, over: dict) -> dict:

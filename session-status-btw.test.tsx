@@ -1,6 +1,6 @@
 import { describe, expect, test } from "nsh/test";
 import { open } from "./open-bundle";
-import scenario from "../interface/scenarios/session-status-btw.json";
+import scenario from "./vendor/nexus-interface/scenarios/session-status-btw.json";
 import { manifest } from "./src/gen/manifest";
 
 const network = {

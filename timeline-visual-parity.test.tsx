@@ -1,7 +1,7 @@
 // Timeline visual parity with the TUI: delivery tags,
 // completed-thought timings and the parent's child card. Existing parity.test.tsx is untouched.
 import { describe, expect, test } from "nsh/test";
-import backgroundChild from "../interface/scenarios/background-child-default.json";
+import backgroundChild from "./vendor/nexus-interface/scenarios/background-child-default.json";
 import { open } from "./open-bundle";
 
 const session = {

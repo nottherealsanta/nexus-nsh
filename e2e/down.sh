@@ -8,5 +8,5 @@ if [ -f "$S/fix-core.port" ]; then
   [ -f "$S/fix.pid" ] && kill "$(cat "$S/fix.pid")" 2>/dev/null
 else pkill -f e2e/scripted_core.py 2>/dev/null; fi
 RC=$(cat "$S/real-core.port" 2>/dev/null || echo 4811)
-(cd ../nexus-core && NEXUS10_HOME="$S/home-real" NEXUS_PORT=$RC uv run nexus daemon stop >/dev/null 2>&1)
+(cd "${NEXUS_CORE_DIR:-../nexus-core}" && NEXUS10_HOME="$S/home-real" NEXUS_PORT=$RC uv run nexus daemon stop >/dev/null 2>&1)
 echo down

@@ -3,7 +3,7 @@
 // This module knows no UI, store, network or microphone. It maps a local
 // capture snapshot, Core's public recording state, a transcript snapshot and
 // the client's view flags to the exact header, status rows, actions, focus and
-// Esc outcome in `interface/scenarios/recorder-view.json`. The TUI view-model
+// Esc outcome in `nexus-interface/scenarios/recorder-view.json`. The TUI view-model
 // maps the same fixture for its own controller shape.
 
 import { manifest, uiText } from "./gen/manifest";

@@ -4,7 +4,7 @@
 // actions, focus, Esc, widths and every state transition, and the missing
 // string keys are reported as a generated-manifest dependency.
 import { describe, expect, test } from "nsh/test";
-import fixture from "../interface/scenarios/recorder-view.json";
+import fixture from "./vendor/nexus-interface/scenarios/recorder-view.json";
 import { manifest } from "./src/gen/manifest";
 import {
   applyTranscriptEvent,

@@ -1,7 +1,7 @@
 import { chromium } from 'playwright';
 import path from 'node:path';
 import { existsSync, mkdirSync } from 'node:fs';
-const out = path.resolve('../reports/question-readability');
+const out = path.resolve('reports/question-readability');
 mkdirSync(out, { recursive: true });
 const tuiFrames = path.resolve(process.env.QUESTION_TUI_SVG_DIR ?? out);
 for (const name of ['short', 'narrow', 'narrow-end']) {

@@ -1,5 +1,5 @@
 import { mount } from "nsh";
-import scenario from "../interface/scenarios/first-prompt.json";
+import scenario from "./vendor/nexus-interface/scenarios/first-prompt.json";
 import { NewSessionView } from "./src/ui/newsession";
 import { currentProject, firstPrompts, model, sessionDraft } from "./src/store";
 import { setApiBase } from "./src/core/transport";

@@ -1,11 +1,11 @@
-// The Manager's cards (docs/manager.md 10.4): the shared scenarios in interface/scenarios/manager-cards.json,
+// The Manager's cards (docs/manager.md 10.4): the shared scenarios in vendor/nexus-interface/scenarios/manager-cards.json,
 // drawn by the real app. A card is shown through the dev preview setting (inert unless it is set), so no
 // Core or microphone is involved; then keys, clicks and the zero-idle-cost rule are checked on the same app.
 import { describe, expect, test } from "nsh/test";
 import { open } from "./open-bundle";
 import { windowSpaceBox } from "./src/ui/manager/stage";
-import scenarios from "../interface/scenarios/manager-cards.json";
-import dropdownScenario from "../interface/scenarios/manager-dropdown.json";
+import scenarios from "./vendor/nexus-interface/scenarios/manager-cards.json";
+import dropdownScenario from "./vendor/nexus-interface/scenarios/manager-dropdown.json";
 
 const session = { id: "ses_1", project_id: "prj_1", directory: "/work/demo", title: "Scenario", model: "", permission: "ask", created: 1, updated: 2, effort: null, agent: "build", parent_id: null, archived: 0, revision: 1, disabled_tools: "[]" };
 const connected = 'event: server.connected\ndata: {"generation":"log_t","head":0,"head_cursor":"log_t:0","floor":0,"stream_id":"stream_t"}\n\n';

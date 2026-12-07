@@ -1,6 +1,6 @@
 import { Text, View, mount, signal } from "nsh";
 import { Button } from "nsh/base";
-import scenario from "../interface/scenarios/skill-picker.json";
+import scenario from "./vendor/nexus-interface/scenarios/skill-picker.json";
 import { ContextDetailModal, ContextSections, inventorySections } from "./src/ui/newsession";
 import type { InventoryRow } from "./src/skills-mcp";
 import { setApiBase } from "./src/core/transport";

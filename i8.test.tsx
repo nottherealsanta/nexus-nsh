@@ -5,7 +5,7 @@ import { splitAlert } from "./src/store";
 import { approvalParts, clock } from "./src/ui/composer";
 import { detailOf } from "./src/ui/timeline";
 import { toastTop } from "./src/ui/alerts";
-import readability from "../interface/scenarios/question-readability.json";
+import readability from "./vendor/nexus-interface/scenarios/question-readability.json";
 
 const sse = (...frames: string[]) => frames.join("");
 const connected = `event: server.connected\ndata: {"generation":"log_t","head":0,"head_cursor":"log_t:0","floor":0}\n\n`;

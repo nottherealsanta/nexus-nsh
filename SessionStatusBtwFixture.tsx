@@ -1,6 +1,6 @@
 import { keymap, mount, Text, View } from "nsh";
 import { Button } from "nsh/base";
-import scenario from "../interface/scenarios/session-status-btw.json";
+import scenario from "./vendor/nexus-interface/scenarios/session-status-btw.json";
 import { btw, receiveBtw, startBtw } from "./src/btw";
 import { bindKeys } from "./src/commands";
 import { setApiBase } from "./src/core/transport";

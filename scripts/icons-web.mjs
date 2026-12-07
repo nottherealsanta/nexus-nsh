@@ -4,6 +4,7 @@
 import { copyFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { interfaceDir } from "./interface-dir.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = process.argv[2] ?? "dist";
@@ -13,5 +14,5 @@ if (generated.length !== 1) {
   console.error(`icons: expected one 32 px icon in ${icons}, found ${generated.length}`);
   process.exit(1);
 }
-copyFileSync(join(root, "..", "interface", "brand", "nexus-32.png"), join(icons, generated[0]));
+copyFileSync(join(interfaceDir(), "brand", "nexus-32.png"), join(icons, generated[0]));
 console.log(`icons: replaced ${generated[0]} with interface/brand/nexus-32.png`);

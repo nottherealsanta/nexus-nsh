@@ -32,7 +32,7 @@ const session = async (projectId, prompt, titleText, extra = {}) => {
 fs.mkdirSync(dirA, { recursive: true });
 fs.writeFileSync(path.join(dirA, "README.md"), "# Nexus demo\n\nA small workspace for the visual harness.\n");
 fs.writeFileSync(path.join(dirA, "notes.txt"), "old notes, not needed any more\n");
-fs.copyFileSync(new URL("../../nexus-tui/fixtures/clipboard.png", import.meta.url), path.join(dirA, "clipboard.png"));
+fs.copyFileSync(new URL("../fixtures/clipboard.png", import.meta.url), path.join(dirA, "clipboard.png"));
 const source = path.join(dirA, "nexus-nsh/src/ui");
 fs.mkdirSync(source, { recursive: true });
 fs.writeFileSync(path.join(source, "timeline.tsx"), [

@@ -1,7 +1,7 @@
 // Step 60.2b: the line-range form of `edit`, from the shared scenario `edit-line-ranges.json`
 // (the TUI's `tests/scenarios.rs` `edit_line_ranges` reads the same file).
 import { describe, expect, test } from "nsh/test";
-import scenario from "../interface/scenarios/edit-line-ranges.json";
+import scenario from "./vendor/nexus-interface/scenarios/edit-line-ranges.json";
 import { detailOf } from "./src/ui/timeline";
 import { approvalParts } from "./src/ui/composer";
 

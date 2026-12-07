@@ -4,7 +4,7 @@ import { effect } from "nsh";
 import { draftKey } from "./src/commands";
 import { draft } from "./src/store";
 import { dictationPhase, dictationPreview, dictationSeconds, dictationTarget } from "./src/voice-state";
-import scenario from "../interface/scenarios/voice-transcript.json";
+import scenario from "./vendor/nexus-interface/scenarios/voice-transcript.json";
 
 // The real capture and transcription flow, with synthetic PCM instead of a device.
 Object.defineProperty(Reflect.get(globalThis, "navigator"), "mediaDevices", { configurable: true, value: {

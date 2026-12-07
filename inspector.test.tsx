@@ -1,6 +1,6 @@
 import { describe, expect, test } from "nsh/test";
 import { open } from "./open-bundle";
-import scenario from "../interface/scenarios/inspector.json";
+import scenario from "./vendor/nexus-interface/scenarios/inspector.json";
 
 // One handler answers every inspector route from the shared scenario; tests steer it through `core`.
 const core = { head: scenario.head as Record<string, unknown>, headFails: false, slowView: "" };
@@ -31,7 +31,7 @@ const see = async (app: { texts: () => string[] }, sub: string, ms = 4000) => {
   throw new Error(`never showed ${JSON.stringify(sub)}; on screen: ${JSON.stringify(app.texts()).slice(0, 1500)}`);
 };
 const tick = async (app: { clock: { fastForward: (ms: number) => Promise<unknown> } | null; waitFor: (s: string) => Promise<unknown> }, ms = 2100) => { await app.clock!.fastForward(ms); await app.waitFor("id:inspector"); await new Promise((r) => setTimeout(r, 80)); await app.waitFor("id:inspector"); };
-const SHOTS = "../reports/section14/inspector";
+const SHOTS = "reports/section14/inspector";
 
 const project = { id: "prj_1", path: "/work/demo", name: "demo", created: 1, updated: 2, revision: 1 };
 const session = { id: "ses_inspector", project_id: "prj_1", directory: "/work/demo", title: "Review", model: "scripted/m", permission: "allow", created: 1, updated: 2, agent: "build", parent_id: null, archived: 0, revision: 1, disabled_tools: "[]" };

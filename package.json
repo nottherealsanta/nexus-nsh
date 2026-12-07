@@ -3,12 +3,12 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "description": "NSH web/desktop client for Nexus Core (tooling only: the app itself is TSX)",
+  "description": "NSH reference client for Nexus Core (frozen) — a Nexus component (tooling only: the app itself is TSX)",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
-    "gen": "uv run --project ../nexus-core --no-sync python scripts/gen.py",
+    "gen": "node scripts/gen.mjs",
     "check": "npm run gen && nsh check",
     "build": "npm run gen && node scripts/nsh-web.mjs package App.tsx --target web --out dist && node scripts/icons-web.mjs dist",
     "build:pwa": "NEXUS_PWA=1 npm run gen && NEXUS_PWA=1 node scripts/nsh-web.mjs package App.tsx --target web --out dist-pwa && node scripts/icons-web.mjs dist-pwa && node scripts/pwa-assets.mjs dist-pwa",

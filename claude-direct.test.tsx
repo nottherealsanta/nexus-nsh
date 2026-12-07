@@ -1,5 +1,5 @@
 import { describe, expect, open, test } from "nsh/test";
-import scenario from "../interface/scenarios/claude-direct.json";
+import scenario from "./vendor/nexus-interface/scenarios/claude-direct.json";
 import { startingSections } from "./src/ui/newsession";
 
 const project = { id: "prj_direct", path: "/work/demo", name: "demo", created: 1, updated: 2, revision: 1 };

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "nsh/test";
-import scenario from "../interface/scenarios/live-partial.json";
+import scenario from "./vendor/nexus-interface/scenarios/live-partial.json";
 import { LivePartial } from "./src/core/livepartial";
 import { Model } from "./src/core/reduce";
 

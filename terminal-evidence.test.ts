@@ -1,6 +1,6 @@
 import { describe, expect, test } from "nsh/test";
 import { terminalEvidence } from "./src/terminal-evidence";
-import scenario from "../interface/scenarios/terminal-evidence.json";
+import scenario from "./vendor/nexus-interface/scenarios/terminal-evidence.json";
 import { previewTerminalEvidence } from "./src/terminal-evidence-preview";
 import { centre, confirmDialog, connection, currentProject, draft } from "./src/store";
 import { terminalError } from "./src/terminal-panel";

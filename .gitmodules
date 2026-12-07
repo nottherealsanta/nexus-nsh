@@ -1,0 +1,3 @@
+[submodule "vendor/nexus-interface"]
+	path = vendor/nexus-interface
+	url = https://github.com/nottherealsanta/nexus-interface

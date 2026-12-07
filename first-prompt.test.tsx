@@ -1,5 +1,5 @@
 import { describe, expect, open, test } from "nsh/test";
-import scenario from "../interface/scenarios/first-prompt.json";
+import scenario from "./vendor/nexus-interface/scenarios/first-prompt.json";
 import { sendPrompt } from "./src/commands";
 import { centre, currentProject, draft, firstPrompts, inlinePicker, model, pendingFirstPrompt, sessionDraft } from "./src/store";
 import { setApiBase } from "./src/core/transport";

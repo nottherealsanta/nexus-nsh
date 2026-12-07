@@ -1,22 +1,38 @@
 # nexus-nsh
 
+## Part of Nexus
+
+This repository is the frozen NSH reference client of [Nexus
+Prime](https://github.com/nottherealsanta/nexus), which composes it as the
+`nexus-nsh/` submodule. Nexus Prime's Rune client replaced NSH as Nexus's
+client; NSH is kept building for reference and is no longer developed. The
+shared interface files come from the
+[`nexus-interface`](https://github.com/nottherealsanta/nexus-interface)
+submodule at `vendor/nexus-interface` (Prime's `interface/`, or
+`NEXUS_INTERFACE_DIR`, takes precedence when present).
+
+It builds and checks standalone: `npm ci && npm run check`, the host tests
+(`npm run test:host`) and the `native/` crate (`cargo check` there). It needs a
+running Nexus Core to do anything beyond the browser tests; the `nexus web`
+launcher is part of Nexus Prime.
+
 The shared NSH client for Nexus Core: web, macOS and iOS. It speaks only the Core
 HTTP API. The web build goes through the host proxy (`scripts/serve.mjs` adds the
 bearer token; the app itself never sees a credential). A native build talks to
 Core directly: on macOS it finds a local Core in `~/.nexus/daemon.json` and reads
 its token, so there is no token or pairing code to enter; iOS connects to a Core
-on the network by address. Both remember an address once chosen. It
-reads the same shared interface data as the TUI:
-`../interface/manifest.toml` for commands, keys, `when` rules and settings order,
-and `../interface/theme.toml` for colours, roles and glyphs. Both are converted
-into typed modules by `scripts/gen.py`; no id, label, colour or key is copied by
-hand.
+on the network by address. Both remember an address once chosen. It reads the
+same shared interface data as the TUI:
+`vendor/nexus-interface/manifest.toml` for commands, keys, `when` rules and
+settings order, and `vendor/nexus-interface/theme.toml` for colours, roles and
+glyphs (or the Prime paths named above). Both are converted into typed modules
+by `scripts/gen.py`; no id, label, colour or key is copied by hand.
 
 The app itself is TSX (`App.tsx`, `src/`); `package.json` is tooling only.
 
 Core's experimental `claude` Messages provider has unprefixed model names,
 model-specific effort choices, regular/1-year browser sign-in, read-only signed-in CLI profiles and direct subscription usage. Connection notes preserve line
-breaks, matching the TUI. Shared fixture: `../interface/scenarios/claude-direct.json`.
+breaks, matching the TUI. Shared fixture: `vendor/nexus-interface/scenarios/claude-direct.json`.
 Direct's user-approved Claude Code compatibility instruction is included verbatim in System prompt details;
 the frozen agent instructions follow unchanged, matching the TUI.
 
@@ -51,8 +67,8 @@ while open, refetching only on change, and Pause live/Refresh are always there. 
 expansion, scroll, zoom and filters are kept per session and view. The cache panel labels the
 session lifetime and the displayed page separately, with coverage, the hit-rate denominator,
 per-model rows and unknown writes; `omitted` and notes are listed. Keys are the `inspector.*`
-commands in `interface/manifest.toml` (the same bare keys as the TUI). The Sessions tree is a wrapping one-line list like the TUI's, and `j`/`k` keep the selected row in view.
-See [the inspector guide](../docs/inspector.md).
+commands in `vendor/nexus-interface/manifest.toml` (the same bare keys as the TUI). The Sessions tree is a wrapping one-line list like the TUI's, and `j`/`k` keep the selected row in view.
+See [the inspector guide](https://github.com/nottherealsanta/nexus/blob/main/docs/inspector.md).
 
 Open session tabs follow title changes as they arrive from Core, including automatic names and changes made in another client.
 
@@ -126,7 +142,7 @@ Closed resources are omitted from the restored layout.
 Exit immediately disables input and updates the tab; a late control acknowledgment
 cannot make an ended terminal writable again.
 
-Desktop and web show Core-owned terminals as **tabs** in the layout's groups ([docs/layout.md](../docs/layout.md); the bottom dock is gone). The terminal shell indicator in the activity strip and ``Ctrl+` `` (``Ctrl+Shift+` `` / `Ctrl+~` are the same physical key) focus the most recent terminal tab, or open a new terminal in a split below the focused group when none exists; the separate **kernel** indicator has no count. The shortcut works while the terminal screen has focus and is never sent to the shell. A terminal tab shows a running or exited dot, its name and **×**; double-click the tab or use the pencil to rename. The pane toolbar offers rename, take/release control, attach selected output and copy output; hover an icon for its label. A new terminal comes from the group menu (**New terminal**) or the palette. The xterm.js screen is embedded in a WebView and is not part of the session or model context. There is no hiding: closing a terminal tab terminates it, with confirmation if running; splitting a terminal tab creates a new terminal in the new group. Every visible terminal pane is attached and live (one controller per terminal in `src/terminal-panel.ts`); a tab that is not its group's active one is detached and replays when shown again. Terminal screens live in one flat layer keyed by terminal id (`src/ui/groups.tsx`), so moving a terminal tab between groups, including by drag, moves the mounted WebView: no remount, no reattach, no replay (by construction; the web run was not measured). Opening a terminal attempts to take control; a read-only terminal offers **Take control**. A discarded-history notice means replay is lossy. Output cannot write the clipboard: select text and use **Copy output**.
+Desktop and web show Core-owned terminals as **tabs** in the layout's groups ([docs/layout.md](https://github.com/nottherealsanta/nexus/blob/main/docs/layout.md); the bottom dock is gone). The terminal shell indicator in the activity strip and ``Ctrl+` `` (``Ctrl+Shift+` `` / `Ctrl+~` are the same physical key) focus the most recent terminal tab, or open a new terminal in a split below the focused group when none exists; the separate **kernel** indicator has no count. The shortcut works while the terminal screen has focus and is never sent to the shell. A terminal tab shows a running or exited dot, its name and **×**; double-click the tab or use the pencil to rename. The pane toolbar offers rename, take/release control, attach selected output and copy output; hover an icon for its label. A new terminal comes from the group menu (**New terminal**) or the palette. The xterm.js screen is embedded in a WebView and is not part of the session or model context. There is no hiding: closing a terminal tab terminates it, with confirmation if running; splitting a terminal tab creates a new terminal in the new group. Every visible terminal pane is attached and live (one controller per terminal in `src/terminal-panel.ts`); a tab that is not its group's active one is detached and replays when shown again. Terminal screens live in one flat layer keyed by terminal id (`src/ui/groups.tsx`), so moving a terminal tab between groups, including by drag, moves the mounted WebView: no remount, no reattach, no replay (by construction; the web run was not measured). Opening a terminal attempts to take control; a read-only terminal offers **Take control**. A discarded-history notice means replay is lossy. Output cannot write the clipboard: select text and use **Copy output**.
 
 NSH waits for Core to accept the terminal stream before requesting control, without waiting for shell output.
 
@@ -164,7 +180,7 @@ recording and keeps the transcript in the editable draft. Typed text still appli
 Esc stops without sending. Enter and the **Send** button finish transcription and
 submits it; **Stop** finishes it without sending. Live previews wrap and preserve line breaks without
 dropping the beginning of the recording. OS keyboard dictation cannot be identified automatically.
-See [Voice](../docs/voice.md#transcript-provenance).
+See [Voice](https://github.com/nottherealsanta/nexus/blob/main/docs/voice.md#transcript-provenance).
 
 On iOS and native phones, Sessions, Manager and Settings are the three root tabs, in that order (`src/ui/mobile/`,
 phone only; desktop and web are unchanged). A conversation is one page: it hides the tab bar and leads with an
@@ -224,7 +240,7 @@ delete or edit; tool group rows stay non-expandable.
 - **Connect** (first run, and Settings > Change) is a numbered setup (start Nexus, run `nexus pair`, scan the QR code and
   paste the link), a pairing-link field with Paste, "Enter a server manually", recent Cores (kept in Storage) and, when
   a Core cannot be reached, an explanation (on a LAN address it names iOS Local Network permission) with Retry. `nexus
-  pair` is a Core command ([daemon](../docs/daemon.md)); the app accepts its `nexus://pair?url=…` link or a plain
+  pair` is a Core command ([daemon](https://github.com/nottherealsanta/nexus/blob/main/docs/daemon.md)); the app accepts its `nexus://pair?url=…` link or a plain
   address. Opening a `nexus://` link straight from the Camera app is not wired (no URL-scheme handler yet), and the
   app has no in-app QR scanner; the link is pasted.
 
@@ -279,7 +295,7 @@ Desktop and web only: a phone never draws the rail or binds its keys, and its Se
 
 Turn footers are a right-aligned meta row (`models · tools · 24.5Ki · 570o · 90r · 58%c · elapsed · finished`) with no
 status word. Hover or focus reveals Copy (the last assistant message in raw Markdown) and Copy all (the complete turn,
-in the [shared format](../docs/timeline-copy.md)), wrapping onto a row of their own above the stats when narrow; these controls are desktop/web only. Outcomes sit in a non-dismissible strip above the composer instead of timeline/footer rows: latest
+in the [shared format](https://github.com/nottherealsanta/nexus/blob/main/docs/timeline-copy.md)), wrapping onto a row of their own above the stats when narrow; these controls are desktop/web only. Outcomes sit in a non-dismissible strip above the composer instead of timeline/footer rows: latest
 error/interruption, retry or recovery, with an additional-diagnostic count. It restores on revisit, clears on busy,
 offers `/continue` when applicable and Inspect on desktop. Full HTTP/body/history stays in the inspector; model-visible
 notices/recovery messages and `via Manager` decisions stay in the timeline. A turn with no usage says `usage unknown`. A running turn has no footer; it appears only
@@ -327,11 +343,11 @@ row like an activity group; open, the copied messages follow as ordinary timelin
 rows, indented under the chevron as a group's members are. The `[Nexus fork]` task message after it is an ordinary user message. A phone
 keeps the folded row with the same wording.
 
-An external worker child (session JSON `worker`, [docs/external-workers.md](../docs/external-workers.md)) is labelled
+An external worker child (session JSON `worker`, [docs/external-workers.md](https://github.com/nottherealsanta/nexus/blob/main/docs/external-workers.md)) is labelled
 with its agent name on the parent's child card, with `PTY · Claude Code`, `ACP · Antigravity` or `CLI · Antigravity` for a legacy history in the metadata below and in its heading. Its timeline
 opens with the worker card instead of the starting context: `context incomplete`, then `Needs attention`, then
 `Denied through Nexus` for an ACP denial or `Denied by the CLI` for Claude/legacy, `Run`, `Settings` and `Not applied`
-rows as the worker reports them (shared `interface/scenarios/zmx-*.json`). The `Needs attention` detail wraps
+rows as the worker reports them (shared `vendor/nexus-interface/scenarios/zmx-*.json`). The `Needs attention` detail wraps
 under its title, so a long error is never clipped to one line. Claude Code's
 own subagents show read-only inside the calling tool's card. As in the TUI.
 Claude Code PTY workers are retired; their existing histories remain readable, but cannot be continued.
@@ -466,7 +482,7 @@ The waiting card sits in the timeline's reading column, and the docked composer'
 uses the same 16 px inset, so a draft's first character lines up with the first character of
 the user message above it.
 Glyphs and status
-tones come from `interface/theme.toml` (`glyphs.status`, `glyphs.attention`). The
+tones come from `vendor/nexus-interface/theme.toml` (`glyphs.status`, `glyphs.attention`). The
 `border.strong` token is emitted as `border-strong` (`--border-strong`) for the decorative
 split rules and tool boxes.
 
@@ -588,7 +604,7 @@ taller cap (90% of the window, with a scrolling body); every other modal is capp
 70% of window height. They are centred in both directions, and scrollable bodies
 reserve space for their title, controls and footer, including in short windows. Titles
 have no duplicate Esc chip; dismissal hints live in `ModalFooter`. See
-`interface/design-language.md` for the shared rules.
+`vendor/nexus-interface/design-language.md` for the shared rules.
 Settings is the same square modal as the TUI's, with a grouped section rail on the left
 and the actual selected page on the right. The right pane opens with the section title
 and its manifest note, then room before the rows. Each row is a block: its label and
@@ -651,12 +667,13 @@ sign-in over the API and dictation. Those need Core increments (PLAN.md Steps
 
 ## Build, run, test
 
-If the repo launcher is installed (`docs/development.md`, “Shortcuts”), run
-`nexus web` from anywhere to build, serve and open the app. Otherwise:
+From a Nexus Prime checkout, `nexus nsh web` builds, serves and opens the app
+and sets `NEXUS_INTERFACE_DIR` to Prime's `interface/`. Standalone:
 
 ```sh
+git submodule update --init --recursive   # vendor/nexus-interface
 npm ci                 # playwright, for the browser e2e harness
-npm run gen            # interface/*.toml -> gen/theme.json, src/gen/*.ts
+npm run gen            # vendor/nexus-interface/*.toml -> gen/theme.json, src/gen/*.ts (Python 3.11+; uv if installed)
 npm run check          # gen + nsh type check
 npm run build          # packaged web app in dist/Nexus
 
@@ -664,13 +681,13 @@ npm run serve          # the web app on 127.0.0.1:4820, proxying /api to Core (1
 NEXUS10_HOME=/tmp/nx npm run serve -- --port 4821   # another home and port
 ```
 
-The web build, tests and `nexus dev web` use `scripts/nsh-web.mjs` to locate
+The web build, tests and `nexus nsh dev web` use `scripts/nsh-web.mjs` to locate
 the WebAssembly-capable `llvm-ar` needed by zstd. It respects explicit archiver
 settings, then uses `llvm-ar` on PATH or in the active Rust toolchain. If none is
 installed, run `rustup component add llvm-tools`, or set
 `AR_wasm32_unknown_unknown` to its absolute path. Apple's system `ar` is unsuitable.
 
-For web development, `nexus dev web` starts the hot-reloading host and API proxy
+For web development, `nexus nsh dev web` starts the hot-reloading host and API proxy
 and opens the app. Ctrl-C stops both web servers, leaving Core running. Without
 the launcher, run `node scripts/nsh-web.mjs dev App.tsx --target web --port 8790` and, in a
 second terminal, `npm run serve -- --upstream http://127.0.0.1:8790`. Open the
@@ -680,10 +697,10 @@ alone serves a static build.
 
 ### Phone PWA (experimental)
 
-`nexus pwa` (or, by hand, `NEXUS_PWA=1 npm run build:pwa`) packages the same app into `dist-pwa/Nexus` with the phone
+`nexus nsh pwa` (or, by hand, `NEXUS_PWA=1 npm run build:pwa`) packages the same app into `dist-pwa/Nexus` with the phone
 shell forced on the web target, then serves it on `127.0.0.1:4830` through `scripts/serve.mjs --pwa` and configures
 Tailscale HTTPS on 8443. Open the printed `https://<node>.ts.net:8443` in iPhone Safari and add it to the Home Screen.
-`nexus-nsh/scripts/pwa-assets.mjs` writes the manifest, 192/512/maskable icons and `sw.js` after the package step.
+`scripts/pwa-assets.mjs` writes the manifest, 192/512/maskable icons and `sw.js` after the package step.
 
 `src/gen/pwa.ts` records the build flag; `src/store.ts` makes `phone` true for the web PWA, `src/pwa.ts` registers the
 service worker and handles `?session=` and the service worker's `nexus.open-session` message, and the phone Settings
@@ -698,8 +715,8 @@ Degrades versus the native iOS app: Web Push works only from the Home Screen and
 notification while the app is closed starts it at `/?session=<id>`; Files shares the file's text rather than the file
 itself; no native haptics, background execution, app badge beyond the Badging API, or native audio-session handling
 for voice. The rest of the phone UI (Sessions, Manager, Settings, approvals, questions, composer, Files browsing) is
-the same code as the native phone client. `nexus web` on 4820 and the native app are unchanged. **Trust:** anyone on
-the tailnet who reaches the URL gets full Core API access, the same model as the device workflow; `nexus pwa stop`
+the same code as the native phone client. `nexus nsh web` on 4820 and the native app are unchanged. **Trust:** anyone on
+the tailnet who reaches the URL gets full Core API access, the same model as the device workflow; `nexus nsh pwa stop`
 removes the serve configuration.
 
 Tests are headless interaction tests against a fake network (`App.test.tsx`).
@@ -770,7 +787,7 @@ e2e/down.sh /tmp/nsh-e2e
 | `src/layout.ts`, `src/layout-state.ts` | The layout tree (pure: splits, groups, tabs, ratios, minimum 200 × 120 px, focus by geometry, join, move, restore, serialisation) and its live state: signals, persistence in `Storage` per project and worktree (`nexus.layout.<project>.<worktree>`), reconciliation with sessions, files and terminals, every action. Tests: `layout.test.ts`, `layout-ui.test.tsx`. |
 | `src/ui/groups.tsx` | The tab area: group boxes with strips and bodies, the terminal layer, dividers, the group menu, drag and drop zones. |
 | `src/ui/*` | Header, sidebars, the right panel and its icon rail, the docked composer (completion, Working row, location strip, activity bar) and waiting card, settings, overlays, alerts. |
-| `src/gen/*` | Generated from `interface/`; never edit. |
+| `src/gen/*` | Generated from `vendor/nexus-interface/`; never edit. |
 
 ## System tray
 
@@ -1105,7 +1122,7 @@ estimate.
 
 ## Onboarding
 
-While Core's `ui.onboarded` is false, desktop and web NSH open a full-window tour once the splash is gone (`src/onboarding.ts`, `src/ui/onboarding.tsx`, mounted in `App.tsx`; the phone never shows it). It matches the TUI step for step: welcome, connect a provider (the same connection modal as Settings), choose models for agents (a picker of connected providers' models writes `agents.models`; the default agent button cycles `defaults.agent`), start web search, then lessons. On the search step (`search-service.ts`) NSH asks for SearXNG's state and starts it in the background unless it already runs or cannot start, then polls until it runs; the step shows the state, address, runtime, detail and last error, and its Retry button starts it again. Next never waits for the container. Selecting a model with listed effort levels opens its per-agent effort picker; `e` or the effort button reopens it. Enter, ←/→, ↑↓, `s` and the buttons work; Finish and Skip write `ui.onboarded`. `/onboarding`, the palette and Settings > About replay it. Settings → Tools shows the same search status and follows a background start. Wording is `[onboarding]` in `interface/manifest.toml`. Test: `onboarding.test.tsx`, including the shared `interface/scenarios/web-search.json`.
+While Core's `ui.onboarded` is false, desktop and web NSH open a full-window tour once the splash is gone (`src/onboarding.ts`, `src/ui/onboarding.tsx`, mounted in `App.tsx`; the phone never shows it). It matches the TUI step for step: welcome, connect a provider (the same connection modal as Settings), choose models for agents (a picker of connected providers' models writes `agents.models`; the default agent button cycles `defaults.agent`), start web search, then lessons. On the search step (`search-service.ts`) NSH asks for SearXNG's state and starts it in the background unless it already runs or cannot start, then polls until it runs; the step shows the state, address, runtime, detail and last error, and its Retry button starts it again. Next never waits for the container. Selecting a model with listed effort levels opens its per-agent effort picker; `e` or the effort button reopens it. Enter, ←/→, ↑↓, `s` and the buttons work; Finish and Skip write `ui.onboarded`. `/onboarding`, the palette and Settings > About replay it. Settings → Tools shows the same search status and follows a background start. Wording is `[onboarding]` in `vendor/nexus-interface/manifest.toml`. Test: `onboarding.test.tsx`, including the shared `vendor/nexus-interface/scenarios/web-search.json`.
 
 ## The Manager
 
@@ -1122,7 +1139,7 @@ call with audio disabled. Esc/outside click closes the dropdown while audio cont
 keyboard focus. With the dropdown closed, session keys work normally. The explicit stop shortcut or `/manager stop`
 ends the control call. The debug button reuses the current persistent Manager session and follows episode rollover;
 it shows canonical context inside Nexus with its composer disabled. The palette's Manager context view and the raw
-inspector remain available. See [Manager](../docs/manager.md).
+inspector remain available. See [Manager](https://github.com/nottherealsanta/nexus/blob/main/docs/manager.md).
 
 Live uses its own audio connection and does not require Dictation setup. The header indicator appears immediately with
 **Connecting…** in the dropdown. Playback uses an adaptive jitter buffer (120 ms, growing by 60 ms per mid-speech underrun up to 300 ms for that call) and the speaking state holds through
