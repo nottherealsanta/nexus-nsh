@@ -13,7 +13,7 @@ submodule at `vendor/nexus-interface` (Prime's `interface/`, or
 
 It builds and checks standalone: `npm ci && npm run check`, the host tests
 (`npm run test:host`) and the `native/` crate (`cargo check` there). It needs a
-running Nexus Core to do anything beyond the browser tests; the `nexus web`
+running Nexus Core to do anything beyond the browser tests; the `nexus nsh web`
 launcher is part of Nexus Prime.
 
 The shared NSH client for Nexus Core: web, macOS and iOS. It speaks only the Core
