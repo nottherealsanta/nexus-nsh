@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate NSH inputs from the shared interface files (no hand-copied values).
 
-  $NEXUS_INTERFACE_DIR, ../interface (Nexus Prime) or vendor/nexus-interface:
+  $NEXUS_INTERFACE_DIR, vendor/nexus-interface or ../interface (Nexus Prime):
   theme.toml    -> gen/theme.json   (nsh.json "theme": cssVars, light + dark)
                 -> src/gen/theme.ts (roles, status glyphs, structure glyphs)
   manifest.toml -> src/gen/manifest.ts (commands, settings, navigation, keymap)
@@ -18,16 +18,16 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def interface_dir() -> Path:
-    """Prime's shared directory first, then the pinned submodule of the standalone repo."""
+    """Use an explicit override, then the pinned submodule, then Prime's directory."""
     override = os.environ.get("NEXUS_INTERFACE_DIR")
     if override:
         return Path(override).expanduser().resolve()
-    prime = ROOT.parent / "interface"
-    if (prime / "theme.toml").is_file():
-        return prime
     vendor = ROOT / "vendor" / "nexus-interface"
     if (vendor / "theme.toml").is_file():
         return vendor
+    prime = ROOT.parent / "interface"
+    if (prime / "theme.toml").is_file():
+        return prime
     raise SystemExit("no interface directory: set NEXUS_INTERFACE_DIR or check out vendor/nexus-interface")
 
 

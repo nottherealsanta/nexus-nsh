@@ -8,8 +8,8 @@ Prime](https://github.com/nottherealsanta/nexus), which composes it as the
 client; NSH is kept building for reference and is no longer developed. The
 shared interface files come from the
 [`nexus-interface`](https://github.com/nottherealsanta/nexus-interface)
-submodule at `vendor/nexus-interface` (Prime's `interface/`, or
-`NEXUS_INTERFACE_DIR`, takes precedence when present).
+submodule at `vendor/nexus-interface`. Resolution order is `NEXUS_INTERFACE_DIR`,
+the populated pinned submodule, then Prime's `interface/` as a fallback.
 
 It builds and checks standalone: `npm ci && npm run check`, the host tests
 (`npm run test:host`) and the `native/` crate (`cargo check` there). It needs a
@@ -668,7 +668,9 @@ sign-in over the API and dictation. Those need Core increments (PLAN.md Steps
 ## Build, run, test
 
 From a Nexus Prime checkout, `nexus nsh web` builds, serves and opens the app
-and sets `NEXUS_INTERFACE_DIR` to Prime's `interface/`. Standalone:
+and sets `NEXUS_INTERFACE_DIR` to Prime's `interface/`, overriding the pinned
+submodule. Without that override, NSH uses the populated pinned submodule first
+and Prime's `interface/` only as a fallback. Standalone:
 
 ```sh
 git submodule update --init --recursive   # vendor/nexus-interface
