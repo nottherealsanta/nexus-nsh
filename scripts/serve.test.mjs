@@ -214,6 +214,11 @@ test("static text is served Brotli, gzip or identity as the client offers", asyn
         .on("error", reject);
     });
     assert.equal(again, 304);
+    // A variant the build shipped is sent as it is; one older than its file is ignored.
+    fs.writeFileSync(path.join(staticDir, "app.js.br"), "shipped");
+    assert.equal((await get("br")).body.toString(), "shipped");
+    fs.utimesSync(path.join(staticDir, "app.js.br"), new Date(0), new Date(0));
+    assert.deepEqual((await get("br")).body, br.body);
   } finally {
     compressHost.kill();
     fs.rmSync(staticDir, { recursive: true, force: true });

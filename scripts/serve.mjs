@@ -189,14 +189,20 @@ function serveStatic(req, res) {
       }
       let body = buf;
       const coding = compressible ? negotiateEncoding(req.headers["accept-encoding"]) : null;
-      if (coding) {
-        const variants = compressed(file, ext, buf, stat);
-        body = encode(variants, coding, ext, buf);
-        headers["content-encoding"] = coding;
-      }
-      headers["content-length"] = body.length;
-      res.writeHead(200, headers);
-      res.end(req.method === "HEAD" ? undefined : body);
+      const send = (bytes) => {
+        headers["content-length"] = bytes.length;
+        res.writeHead(200, headers);
+        res.end(req.method === "HEAD" ? undefined : bytes);
+      };
+      if (!coding) return send(body);
+      headers["content-encoding"] = coding;
+      // A build may ship `<file>.br` / `.gz` (stronger than is worth doing here); one older than its file is stale.
+      const built = `${file}.${coding === "br" ? "br" : "gz"}`;
+      fs.stat(built, (noVariant, variant) => {
+        const onTheFly = () => send(encode(compressed(file, ext, buf, stat), coding, ext, buf));
+        if (noVariant || variant.mtimeMs < stat.mtimeMs) return onTheFly();
+        fs.readFile(built, (unreadable, bytes) => (unreadable ? onTheFly() : send(bytes)));
+      });
     });
   });
 }
