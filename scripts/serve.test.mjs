@@ -204,6 +204,7 @@ test("static text is served Brotli, gzip or identity as the client offers", asyn
     const plain = await get("identity");
     assert.equal(plain.headers["content-encoding"], undefined);
     assert.equal(plain.body.toString(), body);
+    assert.equal((await get("br;q=0, gzip")).headers["content-encoding"], "gzip");
     const etag = plain.headers.etag;
     const again = await new Promise((resolve, reject) => {
       http

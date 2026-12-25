@@ -57,7 +57,7 @@ const encoded = new Map();
 
 function negotiateEncoding(header) {
   if (typeof header !== "string") return null;
-  const offered = header.toLowerCase().split(",").map((part) => part.trim().split(";")[0]);
+  const offered = header.toLowerCase().split(",").filter((part) => !/;\s*q=0(\.0*)?\s*$/.test(part)).map((part) => part.trim().split(";")[0]);
   if (offered.includes("br")) return "br";
   if (offered.includes("gzip")) return "gzip";
   return null;
